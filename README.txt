@@ -1,5 +1,5 @@
 ====================================================================
-  DUGOUT v1.0.12 (LITE EDITION) - PC CAREER MODE COMPANION
+  DUGOUT v1.0.13 (LITE EDITION) - PC CAREER MODE COMPANION
 ====================================================================
 
 LITE EDITION vs FULL EDITION
@@ -69,7 +69,7 @@ TROUBLESHOOTING
 
 BUG REPORT TEMPLATE (DISCORD: https://discord.gg/xUfBFfPzz)
 -------------------------------------------------------------
-- Dugout Version       : v1.0.12
+- Dugout Version       : v1.0.13
 - Live Editor Version  :
 - What happened        :
 - Steps to reproduce   :

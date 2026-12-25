@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <link rel="icon" type="image/x-icon" href="/favicon.ico" />
 <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-<title>Dugout &middot; v1.0.12 (Lite Edition)</title>
+<title>Dugout &middot; v1.0.13 (Lite Edition)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
@@ -8348,7 +8348,7 @@ select.input option {
         <div class="card-sub">Preview Tabs &amp; Optional Full Edition</div>
       </div>
       <p class="editorial" style="font-size:13px; margin-bottom:12px;">
-        You are running <strong>Dugout v1.0.12 (Lite Edition)</strong> with live Overview, Club Inspector, Club &amp; Squad, Skill Radar, Manager, Global Wiki, Matchday Press Wire, Custom Assets, and Custom Labels.
+        You are running <strong>Dugout v1.0.13 (Lite Edition)</strong> with live Overview, Club Inspector, Club &amp; Squad, Skill Radar, Manager, Global Wiki, Matchday Press Wire, Custom Assets, and Custom Labels.
       </p>
       <div style="font-size:12px; color:var(--muted); margin-bottom:14px; line-height:1.5;">
         The <strong>Full Edition</strong> adds live save syncing for Awards Race &amp; Ceremony Galas, the All-Time GOAT Ladder, Trophy Museum &amp; Season Yearbooks, plus the 22-persona Fan Pulse, Pub Debates, Legend Combos, and Historic Run alerts.
@@ -8386,7 +8386,7 @@ select.input option {
 </div>
 
 <footer id="suitePublicFooter" style="margin:24px auto 14px; padding:12px 18px; max-width:1280px; border-top:1px solid rgba(148,163,184,0.16); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; font-size:11.5px; color:var(--muted,#94a3b8);">
-  <div>Dugout <strong>v1.0.12</strong> (Lite Edition) &middot; 100% Offline Local Companion &middot; <a href="https://discord.gg/xUfBFfPzz" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Discord</a> &middot; <a href="https://ko-fi.com/rydenood" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Ko-fi</a></div>
+  <div>Dugout <strong>v1.0.13</strong> (Lite Edition) &middot; 100% Offline Local Companion &middot; <a href="https://discord.gg/xUfBFfPzz" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Discord</a> &middot; <a href="https://ko-fi.com/rydenood" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">Ko-fi</a></div>
   <div style="opacity:0.85;">This project is not endorsed by or affiliated with EA or its licensors.</div>
 </footer>
 <script>
@@ -23378,7 +23378,7 @@ function renderMuseum() {
 function renderSystem() {
   const h = APP.health || {};
   const checks = [
-    { label: "Local Broadcast Server", ok: !!h.ok, detail: h.ok ? `v${h.version || "1.0.12"} running on http://localhost:8726` : "Server unreachable" },
+    { label: "Local Broadcast Server", ok: !!h.ok, detail: h.ok ? `v${h.version || "1.0.13"} running on http://localhost:8726` : "Server unreachable" },
     { label: "Live Career Save Bridge", ok: !!h.live, detail: APP.live ? `${APP.live.club} · ${APP.live.date} (Manager: ${APP.live.manager_name || "Detecting..."})` : "Load Career & run Sync Now" },
     { label: "Male-Only Global Wiki Index", ok: !!h.wiki, detail: `${(h.wiki_rows || APP.wiki.length).toLocaleString()} players indexed` },
     { label: "World Player of the Year Parity Shortlist", ok: !!h.ranking, detail: `${h.rk_rows || APP.ranking.length} contenders tracked` },
@@ -23630,7 +23630,7 @@ async function refreshAll(force = false) {
     syncCampaignFromLive();
     renderAll();
     if (typeof scheduleAutoArchive === "function") scheduleAutoArchive();
-    if (force) showToast("Dugout v1.0.12 synced cleanly");
+    if (force) showToast("Dugout v1.0.13 synced cleanly");
   } catch (err) {
     renderSystem();
   } finally {

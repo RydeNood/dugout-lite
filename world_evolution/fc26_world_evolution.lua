@@ -1684,7 +1684,7 @@ local function capture_face_dna(tbl, rec, v)
     return string.format("%d:%d:%d:%d:%d:%d:%d", hc, ht, skin, hair, eye, brow, htype)
 end
 
-local function pick_handsome_template(pool, skin, hair, used)
+local function pick_handsome_template(pool, nat, skin, hair, used)
     if not pool then return nil end
     local function pick_bucket(b)
         if not b or #b == 0 then return nil end
@@ -1698,7 +1698,19 @@ local function pick_handsome_template(pool, skin, hair, used)
         return nil
     end
     local tpl = nil
-    if skin and skin >= 1 and hair and hair >= 0 and hair <= 9 and pool.by_sh then
+    if nat and nat > 0 and skin and skin >= 1 then
+        if hair and hair >= 0 and hair <= 9 and pool.by_nsh then
+            tpl = pick_bucket(pool.by_nsh[nat .. ":" .. skin .. ":" .. hair])
+               or pick_bucket(pool.by_nsh[nat .. ":" .. (skin - 1) .. ":" .. hair])
+               or pick_bucket(pool.by_nsh[nat .. ":" .. (skin + 1) .. ":" .. hair])
+        end
+        if not tpl and pool.by_ns then
+            tpl = pick_bucket(pool.by_ns[nat .. ":" .. skin])
+               or pick_bucket(pool.by_ns[nat .. ":" .. (skin - 1)])
+               or pick_bucket(pool.by_ns[nat .. ":" .. (skin + 1)])
+        end
+    end
+    if not tpl and skin and skin >= 1 and hair and hair >= 0 and hair <= 9 and pool.by_sh then
         tpl = pick_bucket(pool.by_sh[skin .. ":" .. hair])
            or pick_bucket(pool.by_sh[(skin - 1) .. ":" .. hair])
            or pick_bucket(pool.by_sh[(skin + 1) .. ":" .. hair])
@@ -1716,16 +1728,17 @@ local function pick_handsome_template(pool, skin, hair, used)
     return tpl
 end
 
-local function apply_face_dna(tbl, rec, v, dna_str, age, handsome_pool, used_head_assets)
+local function apply_face_dna(tbl, rec, v, dna_str, age, handsome_pool, used_head_assets, target_nat)
     local hc, ht, skin, hair, eye, brow, htype = -1, -1, -1, -1, -1, -1, -1
     if dna_str and dna_str ~= "" then
         local d = {}
         for tok in string.gmatch(dna_str .. ":", "(.-):") do d[#d + 1] = tonumber(tok) or -1 end
         hc, ht, skin, hair, eye, brow, htype = d[1] or -1, d[2] or -1, d[3] or -1, d[4] or -1, d[5] or -1, d[6] or -1, d[7] or -1
     end
+    local lookup_nat  = (target_nat and target_nat > 0) and target_nat or (v.nationality and fast_get(tbl, rec, v, "nationality", -1) or -1)
     local lookup_skin = (skin >= 1) and skin or (v.skintonecode and fast_get(tbl, rec, v, "skintonecode", -1) or -1)
     local lookup_hair = (hair >= 0 and hair <= 9) and hair or (v.haircolorcode and fast_get(tbl, rec, v, "haircolorcode", -1) or -1)
-    local tpl = pick_handsome_template(handsome_pool, lookup_skin, lookup_hair, used_head_assets)
+    local tpl = pick_handsome_template(handsome_pool, lookup_nat, lookup_skin, lookup_hair, used_head_assets)
     if tpl and tpl.headassetid and tpl.headassetid > 0 and v.headassetid then
         -- Apply genuine 3D face scan (headclasscode = 0) from an obscure young real player
         if v.headclasscode      then pcall(tbl.SetRecordFieldValue, tbl, rec, "headclasscode", 0) end
@@ -3663,7 +3676,7 @@ local function run_july_1_heirs(cur_date)
     math.randomseed(cur_date.year * 997 + 701)
 
     local new_regens = {}
-    local handsome_pool = { by_sh = {}, by_skin = {}, _all = {} }
+    local handsome_pool = { by_nsh = {}, by_ns = {}, by_sh = {}, by_skin = {}, _all = {} }
     local used_head_assets = {}
     while rec > 0 do
         local pid   = fast_get(tbl, rec, v, "playerid", 0)
@@ -3677,9 +3690,10 @@ local function run_july_1_heirs(cur_date)
                 local hc = fast_get(tbl, rec, v, "headclasscode", -1)
                 local ha = fast_get(tbl, rec, v, "headassetid", 0)
                 if hc == 0 and ha > 0 then
+                    local nat  = fast_get(tbl, rec, v, "nationality", -1)
                     local skin = fast_get(tbl, rec, v, "skintonecode", -1)
                     local hair = fast_get(tbl, rec, v, "haircolorcode", -1)
-                    local tpl  = { headassetid = ha, skintonecode = skin, haircolorcode = hair }
+                    local tpl  = { headassetid = ha, nat = nat, skintonecode = skin, haircolorcode = hair }
                     if skin >= 1 then
                         if not handsome_pool.by_skin[skin] then handsome_pool.by_skin[skin] = {} end
                         handsome_pool.by_skin[skin][#handsome_pool.by_skin[skin] + 1] = tpl
@@ -3687,6 +3701,16 @@ local function run_july_1_heirs(cur_date)
                             local k = skin .. ":" .. hair
                             if not handsome_pool.by_sh[k] then handsome_pool.by_sh[k] = {} end
                             handsome_pool.by_sh[k][#handsome_pool.by_sh[k] + 1] = tpl
+                        end
+                        if nat > 0 then
+                            local kn = nat .. ":" .. skin
+                            if not handsome_pool.by_ns[kn] then handsome_pool.by_ns[kn] = {} end
+                            handsome_pool.by_ns[kn][#handsome_pool.by_ns[kn] + 1] = tpl
+                            if hair >= 0 and hair <= 9 then
+                                local knh = nat .. ":" .. skin .. ":" .. hair
+                                if not handsome_pool.by_nsh[knh] then handsome_pool.by_nsh[knh] = {} end
+                                handsome_pool.by_nsh[knh][#handsome_pool.by_nsh[knh] + 1] = tpl
+                            end
                         end
                     end
                     handsome_pool._all[#handsome_pool._all + 1] = tpl
@@ -3730,7 +3754,8 @@ local function run_july_1_heirs(cur_date)
                 tbl:SetRecordFieldValue(c.rec, "bodytypecode", math.floor(w.bodytype))
             end
             local eff_age = (w.target_age and w.target_age >= 16) and w.target_age or get_age(c.bday, cur_date)
-            apply_face_dna(tbl, c.rec, v, (w.is_son and w.dna) or "", eff_age, handsome_pool, used_head_assets)
+            local eff_nat = (w.nat and w.nat > 0) and w.nat or c.nat
+            apply_face_dna(tbl, c.rec, v, (w.is_son and w.dna) or "", eff_age, handsome_pool, used_head_assets, eff_nat)
 
             local ea_name = safe_player_name(c.pid)
             local ea_first, _ = split_name(ea_name)
