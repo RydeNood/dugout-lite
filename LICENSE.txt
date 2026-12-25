@@ -1,0 +1,27 @@
+DUGOUT v1.0.12 - LICENSE & TERMS OF USE
+======================================
+Copyright (c) 2026 Dugout Creator. All Rights Reserved.
+
+1. PERSONAL USE ONLY
+   This software (including all dashboard HTML, JavaScript, PowerShell,
+   and Lua scripts) is licensed solely for your personal, non-commercial
+   use on your own PC.
+
+2. NO REDISTRIBUTION OR RESALE
+   You may not copy, redistribute, re-upload, mirror, repackage, resell,
+   or publish any part of this software (Lite or Full Edition) on any
+   website, forum, mod portal, Discord server, or storefront without
+   prior written permission from the creator.
+
+3. LOCAL CUSTOM ASSETS
+   You may add your own local images inside custom_assets\ or customize
+   labels via custom_assets\custom_labels.json for personal use only.
+
+4. NO WARRANTY
+   This software is provided "as is", without warranty of any kind. Use
+   at your own discretion and keep backups of your Career Mode saves.
+
+5. DISCLAIMER
+   This project is not endorsed by or affiliated with EA or its licensors.
+   All media outlets, journalists, and studio pundits in the News Desk
+   are fictional personas created for entertainment.

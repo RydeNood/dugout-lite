@@ -1,0 +1,26 @@
+{
+  "_note": "Rename this file to custom_labels.json and edit any value to customize user-facing award and media names locally. Leave blank or delete this file to use the clean default labels.",
+  "awards": {
+    "world_player": "World Player of the Year",
+    "best_u21": "Best U21 Player",
+    "world_xi": "World XI",
+    "world_awards_gala": "Global Football Gala",
+    "u21_gala": "Young Player Gala"
+  },
+  "media": {
+    "transfer_insider_name": "Marco Bellini",
+    "transfer_insider_handle": "@MarcoBelliniFC",
+    "broadcaster_name": "Touchline Sports",
+    "broadcaster_handle": "@TouchlineSports",
+    "journal_name": "The Pitchside FC",
+    "journal_handle": "@ThePitchsideFC",
+    "stats_name": "StatPulse",
+    "stats_handle": "@StatPulseFT",
+    "awards_desk_name": "World Awards Desk",
+    "awards_desk_handle": "@WorldAwardsDesk",
+    "euro_desk_name": "Matchnight Live",
+    "euro_desk_handle": "@MatchnightLive",
+    "highlights_name": "Matchday Studio",
+    "highlights_handle": "@MatchdayStudio"
+  }
+}

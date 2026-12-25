@@ -1,0 +1,66 @@
+DUGOUT - HISTORIC GOAT ICONS & MANAGERS PORTRAIT FILENAMES
+==========================================================
+Drop any .png, .jpg, .jpeg, or .webp image into custom_assets\faces\ using these
+exact filenames (or simply click any GOAT portrait inside Dugout to upload!).
+
+HISTORIC GOAT PLAYERS (HISTORICAL_ICONS):
+  Pelé                         -> pele.png
+  Diego Maradona               -> diego_maradona.png
+  Johan Cruyff                 -> johan_cruyff.png
+  Zinedine Zidane              -> zinedine_zidane.png
+  Ronaldo Nazário              -> ronaldo_nazario.png
+  Paolo Maldini                -> paolo_maldini.png
+  Alfredo Di Stéfano           -> alfredo_di_stefano.png
+  Ferenc Puskás                -> ferenc_puskas.png
+  Gerd Müller                  -> gerd_muller.png
+  Marco van Basten             -> marco_van_basten.png
+  Thierry Henry                -> thierry_henry.png
+  Eusébio                      -> eusebio.png
+  Michel Platini               -> michel_platini.png
+  Ronaldinho                   -> ronaldinho.png
+  Xavi Hernández               -> xavi_hernandez.png
+  Andrés Iniesta               -> andres_iniesta.png
+  Lothar Matthäus              -> lothar_matthaus.png
+  Franz Beckenbauer            -> franz_beckenbauer.png
+  Franco Baresi                -> franco_baresi.png
+  Cafu                         -> cafu.png
+  Roberto Carlos               -> roberto_carlos.png
+  Lev Yashin                   -> lev_yashin.png
+  Gianluigi Buffon             -> gianluigi_buffon.png
+  Iker Casillas                -> iker_casillas.png
+  George Best                  -> george_best.png
+  Garrincha                    -> garrincha.png
+  Bobby Charlton               -> bobby_charlton.png
+  Romário                      -> romario.png
+  Zico                         -> zico.png
+  Ruud Gullit                  -> ruud_gullit.png
+  Roberto Baggio               -> roberto_baggio.png
+  Kaká                         -> kaka.png
+  Andrea Pirlo                 -> andrea_pirlo.png
+  Philipp Lahm                 -> philipp_lahm.png
+  Toni Kroos                   -> toni_kroos.png
+  Fabio Cannavaro              -> fabio_cannavaro.png
+  Paco Gento                   -> paco_gento.png
+  Karl-Heinz Rummenigge        -> karl_heinz_rummenigge.png
+  Rivaldo                      -> rivaldo.png
+  Zlatan Ibrahimović           -> zlatan_ibrahimovic.png
+
+HISTORIC GOAT MANAGERS (HISTORICAL_MANAGERS):
+  Sir Alex Ferguson            -> sir_alex_ferguson.png
+  Pep Guardiola                -> pep_guardiola.png
+  Carlo Ancelotti              -> carlo_ancelotti.png
+  Johan Cruyff                 -> johan_cruyff.png
+  José Mourinho                -> jose_mourinho.png
+  Zinedine Zidane              -> zinedine_zidane.png
+  Bob Paisley                  -> bob_paisley.png
+  Arrigo Sacchi                -> arrigo_sacchi.png
+  Jürgen Klopp                 -> jurgen_klopp.png
+  Rinus Michels                -> rinus_michels.png
+  Giovanni Trapattoni          -> giovanni_trapattoni.png
+  Ottmar Hitzfeld              -> ottmar_hitzfeld.png
+  Louis van Gaal               -> louis_van_gaal.png
+  Luis Enrique                 -> luis_enrique.png
+  Hansi Flick                  -> hansi_flick.png
+  Arsène Wenger                -> arsene_wenger.png
+  Vicente del Bosque           -> vicente_del_bosque.png
+  Diego Simeone                -> diego_simeone.png

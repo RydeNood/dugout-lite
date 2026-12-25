@@ -1,0 +1,14 @@
+# Local user custom assets (never commit copyrighted images)
+custom_assets/faces/*.png
+custom_assets/faces/*.jpg
+custom_assets/faces/*.webp
+custom_assets/badges/*.png
+custom_assets/badges/*.jpg
+custom_assets/badges/*.webp
+custom_assets/custom_labels.json
+
+# OS & temporary files
+*.log
+Thumbs.db
+.DS_Store
+desktop.ini
